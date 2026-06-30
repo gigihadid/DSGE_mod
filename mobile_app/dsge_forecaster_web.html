@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+<title>DSGE Forecaster</title>
+<style>
+  :root{--policy:#d62728;--firm:#1f77b4;--household:#2ca02c;--exogenous:#7f7f7f;--bg:#0f1419;--card:#1a2129;--fg:#e6edf3;--mut:#9aa7b3;--accent:#1f77b4;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg);}
+  header{padding:14px 16px;background:var(--card);position:sticky;top:0;z-index:10;border-bottom:1px solid #2a3340;display:flex;align-items:center;gap:10px;}
+  header h1{font-size:17px;margin:0;flex:1;}
+  .pill{font-size:11px;color:var(--mut);border:1px solid #2a3340;border-radius:999px;padding:3px 8px;}
+  main{max-width:760px;margin:0 auto;padding:16px;}
+  .card{background:var(--card);border:1px solid #2a3340;border-radius:14px;padding:16px;margin-bottom:14px;}
+  h2{font-size:14px;margin:0 0 10px;letter-spacing:.3px;text-transform:uppercase;color:var(--mut);}
+  select,button{font:inherit;}
+  select{width:100%;padding:10px;border-radius:10px;background:#0f1419;color:var(--fg);border:1px solid #2a3340;}
+  .ref{font-size:12px;color:var(--mut);font-style:italic;margin:6px 0 0;}
+  .summary{font-size:13px;color:var(--fg);margin:8px 0 0;line-height:1.45;}
+  .slider-row{margin:12px 0;}
+  .slider-row label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;}
+  .slider-row .val{font-variant-numeric:tabular-nums;color:var(--accent);}
+  input[type=range]{width:100%;accent-color:var(--accent);}
+  .desc{font-size:11px;color:var(--mut);margin-top:2px;}
+  button{cursor:pointer;border:none;border-radius:10px;padding:11px 14px;background:var(--accent);color:#fff;font-weight:600;}
+  button.ghost{background:transparent;border:1px solid #2a3340;color:var(--fg);font-weight:500;}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;}
+  .chip{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid #2a3340;background:#0f1419;color:var(--fg);cursor:pointer;user-select:none;}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+  canvas{width:100%;height:300px;background:#0c1116;border-radius:10px;border:1px solid #2a3340;}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;}
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+  .swatch{width:14px;height:3px;display:inline-block;border-radius:2px;}
+  .note{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.4;}
+  .warn{background:#3a1d1d;border:1px solid #6b2b2b;color:#ffd9d9;border-radius:10px;padding:10px;font-size:13px;margin-top:8px;}
+  table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;}
+  td{padding:4px 6px;border-bottom:1px solid #232c36;color:var(--mut);}
+  td.k{color:var(--fg);}
+  a{color:var(--accent);}
+  .small{font-size:11px;color:var(--mut);}
+</style>
+</head>
+<body>
+<header>
+  <h1>DSGE Forecaster</h1>
+  <span class="pill" id="status">on-device</span>
+</header>
+<main>
+  <div class="card">
+    <h2>1 · Choose a model</h2>
+    <select id="modelSel"></select>
+    <p class="ref" id="modelRef"></p>
+    <p class="summary" id="modelSummary"></p>
+  </div>
+
+  <div class="card">
+    <h2>2 · Calibrate for a country <span class="small">(World Bank live data)</span></h2>
+    <div class="row">
+      <select id="countrySel" style="flex:1;min-width:160px"></select>
+      <button id="fetchBtn">Fetch &amp; calibrate</button>
+      <button class="ghost" id="resetBtn">Reset</button>
+    </div>
+    <div id="countryOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>3 · Parameters</h2>
+    <div id="params"></div>
+  </div>
+
+  <div class="card">
+    <h2>4 · Forecast — impulse response</h2>
+    <div class="row" style="margin-bottom:8px">
+      <div class="chips" id="shockChips"></div>
+    </div>
+    <div class="slider-row">
+      <label>Horizon <span class="val"><span id="hVal">16</span> quarters</span></label>
+      <input type="range" id="horizon" min="4" max="40" step="1" value="16"/>
+    </div>
+    <button id="runBtn">Run forecast ▶</button>
+    <div id="result"></div>
+  </div>
+
+  <p class="note">Models mirror families from the open-source <b>DSGE_mod</b> collection.
+  Solved entirely in your browser with a rational-expectations solver (no server).
+  Country calibration uses free World Bank Open Data. For research &amp; education —
+  model-implied responses, not investment advice.</p>
+</main>
+
+<script>
+/* ============================ ENGINE (validated in Node against the Python
+   reference: NK monetary shock -> i↑,gap↓,π↓; RBC TFP -> i most volatile,
+   c smoothest, capital builds; spectral radius<1) ============================ */
+const zeros=(r,c)=>Array.from({length:r},()=>new Array(c).fill(0));
+const matmul=(A,B)=>{const r=A.length,k=B.length,c=B[0].length,o=zeros(r,c);
+  for(let i=0;i<r;i++)for(let t=0;t<k;t++){const a=A[i][t];if(!a)continue;for(let j=0;j<c;j++)o[i][j]+=a*B[t][j];}return o;};
+const matadd=(A,B)=>A.map((row,i)=>row.map((v,j)=>v+B[i][j]));
+const scale=(A,s)=>A.map(row=>row.map(v=>v*s));
+const matvec=(A,v)=>A.map(row=>row.reduce((s,a,j)=>s+a*v[j],0));
+function inverse(M){const n=M.length;
+  const A=M.map((row,i)=>{const r=row.slice();for(let j=0;j<n;j++)r.push(i===j?1:0);return r;});
+  for(let col=0;col<n;col++){let piv=col,best=Math.abs(A[col][col]);
+    for(let r=col+1;r<n;r++){const v=Math.abs(A[r][col]);if(v>best){best=v;piv=r;}}
+    if(best<1e-14)throw new Error('singular');
+    if(piv!==col){const t=A[col];A[col]=A[piv];A[piv]=t;}
+    const pv=A[col][col];for(let j=0;j<2*n;j++)A[col][j]/=pv;
+    for(let r=0;r<n;r++){if(r===col)continue;const f=A[r][col];if(!f)continue;for(let j=0;j<2*n;j++)A[r][j]-=f*A[col][j];}}
+  return A.map(row=>row.slice(n));}
+function spectralRadius(P,iters=400){const n=P.length;let v=new Array(n).fill(1),lam=0;
+  for(let k=0;k<iters;k++){const w=matvec(P,v);let nv=0;for(const x of w)nv=Math.max(nv,Math.abs(x));if(nv===0)return 0;v=w.map(x=>x/nv);lam=nv;}return lam;}
+function solveQME(A,B,C,maxIter=5000,tol=1e-12){const n=A.length;let P=zeros(n,n);
+  for(let it=0;it<maxIter;it++){const M=matadd(B,matmul(A,P));const Pn=scale(matmul(inverse(M),C),-1);
+    let d=0;for(let i=0;i<n;i++)for(let j=0;j<n;j++)d=Math.max(d,Math.abs(Pn[i][j]-P[i][j]));P=Pn;if(d<tol)return P;}return P;}
+function solveModel(A,B,C,D){const P=solveQME(A,B,C);
+  const R=matadd(matadd(matmul(A,matmul(P,P)),matmul(B,P)),C);let res=0;for(const row of R)for(const v of row)res=Math.max(res,Math.abs(v));
+  const Q=scale(matmul(inverse(matadd(matmul(A,P),B)),D),-1);
+  return {P,Q,converged:res<1e-8,spectralRadius:spectralRadius(P)};}
+function irf(P,Q,shockIdx,horizon){const eps=new Array(Q[0].length).fill(0);eps[shockIdx]=1;
+  let x=matvec(Q,eps);const path=[x];for(let t=0;t<horizon;t++){x=matvec(P,x);path.push(x);}return path;}
+
+/* ============================ MODELS ============================ */
+const MODELS={
+  nk3:{
+    name:'New Keynesian (3-equation)',
+    ref:'Galí (2015), Monetary Policy, Inflation and the Business Cycle, ch. 3',
+    summary:'Dynamic IS curve, New Keynesian Phillips curve and a Taylor rule, driven by demand, cost-push and monetary policy shocks. The workhorse model for monetary policy analysis.',
+    vars:[['ygap','Output gap','firm'],['pi','Inflation','policy'],['i','Nominal interest rate','policy'],['g','Demand shock','exogenous'],['u','Cost-push shock','exogenous'],['v','Monetary policy shock','exogenous']],
+    shocks:[['eg','Demand'],['eu','Cost-push'],['ev','Monetary policy']],
+    params:[
+      ['sigma','σ — risk aversion (IS slope)',0.5,5,1,'Inverse intertemporal elasticity of substitution.'],
+      ['beta','β — discount factor',0.90,0.999,0.99,'Household subjective discount factor.'],
+      ['kappa','κ — Phillips-curve slope',0.01,0.5,0.1275,'Sensitivity of inflation to the output gap.'],
+      ['phi_pi','φπ — Taylor inflation response',1.01,3,1.5,'Should exceed 1 (Taylor principle) for a unique equilibrium.'],
+      ['phi_y','φy — Taylor output response',0,1,0.125,'Policy response to the output gap.'],
+      ['rho_g','ρg — demand persistence',0,0.98,0.5,''],
+      ['rho_u','ρu — cost-push persistence',0,0.98,0.5,''],
+      ['rho_v','ρv — MP-shock persistence',0,0.98,0.5,''],
+    ],
+    build:buildNK_html
+  },
+  rbc:{
+    name:'Real Business Cycle',
+    ref:'King & Rebelo (1999) / Hansen (1985); cf. DSGE_mod RBC_baseline',
+    summary:'A frictionless real economy with capital accumulation and indivisible labour, driven by TFP shocks. Reproduces the classic facts: investment is the most volatile series, consumption the smoothest.',
+    vars:[['y','Output','firm'],['c','Consumption','household'],['l','Hours worked','household'],['i','Investment','firm'],['rr','Rental rate of capital','firm'],['k','Capital stock','firm'],['z','TFP','exogenous']],
+    shocks:[['e_z','TFP']],
+    params:[
+      ['alpha','α — capital share',0.20,0.45,0.33,'Capital share of output.'],
+      ['beta','β — discount factor',0.95,0.999,0.99,'Household discount factor.'],
+      ['delta','δ — depreciation',0.005,0.10,0.025,'Quarterly capital depreciation rate.'],
+      ['rho','ρ — TFP persistence',0,0.99,0.95,'Autocorrelation of the technology process.'],
+    ],
+    build:buildRBC_html
+  }
+};
+function buildNK_html(p){const n=6,Y=0,PI=1,I=2,G=3,U=4,V=5;const A=zeros(n,n),B=zeros(n,n),C=zeros(n,n),D=zeros(n,3);
+  const s=p.sigma,beta=p.beta,kappa=p.kappa,ppi=p.phi_pi,py=p.phi_y;
+  A[0][Y]=1;A[0][PI]=1/s;B[0][Y]=-1;B[0][I]=-1/s;B[0][G]=1;
+  A[1][PI]=beta;B[1][PI]=-1;B[1][Y]=kappa;B[1][U]=1;
+  B[2][I]=-1;B[2][PI]=ppi;B[2][Y]=py;B[2][V]=1;
+  B[3][G]=1;C[3][G]=-p.rho_g;D[3][0]=-1;B[4][U]=1;C[4][U]=-p.rho_u;D[4][1]=-1;B[5][V]=1;C[5][V]=-p.rho_v;D[5][2]=-1;
+  return {A,B,C,D};}
+function buildRBC_html(p){const n=7,Y=0,Cc=1,L=2,I=3,RR=4,K=5,Z=6;const alpha=p.alpha,beta=p.beta,delta=p.delta,rho=p.rho;
+  const rhoK=1/beta-1+delta,yk=rhoK/alpha,iy=delta/yk,cy=1-iy,bp=beta*rhoK;
+  const A=zeros(n,n),B=zeros(n,n),C=zeros(n,n),D=zeros(n,1);
+  B[0][Y]=1;B[0][Z]=-1;C[0][K]=-alpha;B[0][L]=-(1-alpha);B[1][Y]=1;B[1][Cc]=-cy;B[1][I]=-iy;
+  B[2][Cc]=1;B[2][Y]=-1;B[2][L]=1;B[3][K]=1;C[3][K]=-(1-delta);B[3][I]=-delta;
+  B[4][RR]=1;B[4][Y]=-1;C[4][K]=1;B[5][Cc]=1;A[5][Cc]=-1;A[5][RR]=bp;B[6][Z]=1;C[6][Z]=-rho;D[6][0]=-1;
+  return {A,B,C,D};}
+
+/* ============================ COUNTRY CALIBRATION ============================ */
+const COUNTRIES=[['US','United States'],['GB','United Kingdom'],['DE','Germany'],['FR','France'],['IT','Italy'],['ES','Spain'],['JP','Japan'],['CN','China'],['IN','India'],['BR','Brazil'],['CA','Canada'],['AU','Australia'],['AM','Armenia'],['TR','Turkey'],['ZA','South Africa'],['MX','Mexico'],['KR','Korea, Rep.'],['RU','Russian Federation'],['NG','Nigeria'],['ID','Indonesia']];
+const IND={realRate:'FR.INR.RINR',infl:'FP.CPI.TOTL.ZG',gcf:'NE.GDI.TOTL.ZS',cons:'NE.CON.PRVT.ZS',gov:'NE.CON.GOVT.ZS',growth:'NY.GDP.MKTP.KD.ZG'};
+const INDLABEL={[IND.realRate]:'Real interest rate (% p.a.)',[IND.infl]:'Inflation, CPI (% p.a.)',[IND.gcf]:'Investment share I/Y (% GDP)',[IND.cons]:'Consumption share C/Y (% GDP)',[IND.gov]:'Government share G/Y (% GDP)',[IND.growth]:'Real GDP growth (% p.a.)'};
+
+async function fetchIndicator(iso,ind){
+  const url=`https://api.worldbank.org/v2/country/${iso}/indicator/${ind}?format=json&per_page=60&mrnev=1`;
+  const r=await fetch(url);if(!r.ok)return null;const j=await r.json();
+  if(!Array.isArray(j)||j.length<2||!Array.isArray(j[1]))return null;
+  for(const row of j[1]){if(row.value!=null)return {value:row.value,year:row.date};}return null;}
+
+async function fetchCountry(iso){
+  const obs={};
+  await Promise.all(Object.values(IND).map(async ind=>{try{const o=await fetchIndicator(iso,ind);if(o)obs[ind]=o;}catch(e){}}));
+  return obs;}
+
+function clamp(v,lo,hi){return v<lo?lo:(v>hi?hi:v);}
+function calibrate(modelId,obs){
+  const m=MODELS[modelId];const params={};m.params.forEach(p=>params[p[0]]=p[4]);
+  const overrides=[],notes=[];
+  const pdef=k=>m.params.find(p=>p[0]===k);
+  function apply(k,val,why){const d=pdef(k);if(!d)return;const c=clamp(val,d[2],d[3]);params[k]=c;overrides.push([k,c,c!==val?why+` (clamped to ${c.toFixed(3)})`:why]);}
+  const rr=obs[IND.realRate];
+  if(rr){const q=(rr.value/100)/4;apply('beta',1/(1+q),`β from real interest rate ${rr.value.toFixed(1)}% p.a.`);}
+  else notes.push('No real interest rate — β left at default.');
+  if(modelId==='rbc'){
+    const g=obs[IND.gcf];const alpha=params.alpha,b=params.beta;
+    if(g){const iy=g.value/100;const num=iy*(1/b-1);const den=alpha-iy;
+      if(Math.abs(den)>1e-6){const delta=num/den;if(delta>0)apply('delta',delta,`δ implied by investment share I/Y=${g.value.toFixed(1)}% and α=${alpha.toFixed(2)}.`);else notes.push('Implied δ non-positive — left at default.');}}
+    else notes.push('No investment-share data — δ left at default.');}
+  if(modelId==='nk3'){const inf=obs[IND.infl];if(inf)notes.push(`Steady-state inflation ≈ ${inf.value.toFixed(1)}% p.a. (informational; deviation-form dynamics don't depend on it).`);}
+  return {params,overrides,notes};}
+
+/* ============================ STATE + UI ============================ */
+const SCOLOR={policy:'#d62728',firm:'#1f77b4',household:'#2ca02c',exogenous:'#7f7f7f'};
+let state={modelId:'nk3',params:{},shock:'ev',horizon:16,visible:new Set(),lastObs:null};
+
+const $=s=>document.querySelector(s);
+function initModel(id){const m=MODELS[id];state.modelId=id;state.params={};m.params.forEach(p=>state.params[p[0]]=p[4]);
+  state.shock=m.shocks[0][0];state.visible=new Set(m.vars.filter(v=>v[2]!=='exogenous').map(v=>v[0]));state.lastObs=null;
+  $('#modelRef').textContent=m.ref;$('#modelSummary').textContent=m.summary;$('#countryOut').innerHTML='';
+  renderParams();renderShocks();$('#result').innerHTML='';}
+
+function renderParams(){const m=MODELS[state.modelId];const host=$('#params');host.innerHTML='';
+  m.params.forEach(p=>{const [k,label,min,max,def,desc]=p;const val=state.params[k];
+    const div=document.createElement('div');div.className='slider-row';
+    div.innerHTML=`<label>${label}<span class="val" id="v_${k}">${val.toFixed(3)}</span></label>
+      <input type="range" min="${min}" max="${max}" step="${(max-min)/200}" value="${val}" id="s_${k}"/>
+      ${desc?`<div class="desc">${desc}</div>`:''}`;
+    host.appendChild(div);
+    div.querySelector('input').addEventListener('input',e=>{state.params[k]=parseFloat(e.target.value);$('#v_'+k).textContent=state.params[k].toFixed(3);});
+  });}
+
+function renderShocks(){const m=MODELS[state.modelId];const host=$('#shockChips');host.innerHTML='';
+  m.shocks.forEach(s=>{const c=document.createElement('div');c.className='chip'+(state.shock===s[0]?' on':'');c.textContent=s[1];
+    c.onclick=()=>{state.shock=s[0];renderShocks();};host.appendChild(c);});}
+
+async function doFetch(){
+  const iso=$('#countrySel').value;const out=$('#countryOut');
+  out.innerHTML='<p class="small">Fetching World Bank data…</p>';
+  try{
+    const obs=await fetchCountry(iso);state.lastObs=obs;
+    if(Object.keys(obs).length===0){out.innerHTML='<div class="warn">No data returned (the World Bank API may be blocked by your browser when opening the file directly via file://). Try serving over http, or calibrate manually with the sliders.</div>';return;}
+    const calib=calibrate(state.modelId,obs);state.params={...calib.params};renderParams();
+    let html='<table>';for(const ind of Object.values(IND)){if(obs[ind])html+=`<tr><td>${INDLABEL[ind]}</td><td class="k">${obs[ind].value.toFixed(2)} (${obs[ind].year})</td></tr>`;}
+    html+='</table>';
+    if(calib.overrides.length){html+='<p class="small" style="margin-top:8px">Parameters set from data:</p>';calib.overrides.forEach(o=>html+=`<div class="small">• ${o[2]}</div>`);}
+    calib.notes.forEach(n=>html+=`<div class="small" style="font-style:italic">· ${n}</div>`);
+    out.innerHTML=html;
+  }catch(e){out.innerHTML=`<div class="warn">Could not load data: ${e.message}. Calibrate manually with the sliders.</div>`;}
+}
+
+function runForecast(){
+  const m=MODELS[state.modelId];const {A,B,C,D}=m.build(state.params);
+  let sol;try{sol=solveModel(A,B,C,D);}catch(e){$('#result').innerHTML=`<div class="warn">Solver failed: ${e.message}</div>`;return;}
+  const stable=sol.converged && sol.spectralRadius<1+1e-6;
+  const shockIdx=m.shocks.findIndex(s=>s[0]===state.shock);
+  const path=irf(sol.P,sol.Q,shockIdx,state.horizon);
+  const series=m.vars.map((v,vi)=>({key:v[0],label:v[1],sector:v[2],values:path.map(row=>row[vi])}));
+  let warn='';
+  if(!sol.converged)warn='<div class="warn">The solver did not converge — move parameters toward the defaults.</div>';
+  else if(!stable)warn=`<div class="warn">Explosive root (spectral radius ${sol.spectralRadius.toFixed(2)} ≥ 1): no stable forecast. Move parameters back toward defaults.</div>`;
+  const host=$('#result');
+  host.innerHTML=warn+
+    (stable?`<p class="small">Stable solution (spectral radius ${sol.spectralRadius.toFixed(3)}).</p>`:'')+
+    `<canvas id="chart" width="720" height="300"></canvas><div class="legend" id="legend"></div>
+     <p class="small" style="margin-top:10px">Show variables:</p><div class="chips" id="varChips"></div>`;
+  if(stable){drawChart(series);renderVarChips(m,series);}
+}
+
+function renderVarChips(m,series){const host=$('#varChips');host.innerHTML='';
+  m.vars.forEach(v=>{const c=document.createElement('div');c.className='chip'+(state.visible.has(v[0])?' on':'');c.textContent=v[1];
+    c.onclick=()=>{if(state.visible.has(v[0]))state.visible.delete(v[0]);else state.visible.add(v[0]);renderVarChips(m,series);drawChart(series);};host.appendChild(c);});}
+
+function drawChart(series){
+  const shown=series.filter(s=>state.visible.has(s.key));
+  const cv=$('#chart');if(!cv)return;const ctx=cv.getContext('2d');const W=cv.width,H=cv.height;
+  ctx.clearRect(0,0,W,H);const padL=44,padB=26,padT=12,padR=12;
+  let mn=0,mx=0;shown.forEach(s=>s.values.forEach(v=>{mn=Math.min(mn,v);mx=Math.max(mx,v);}));
+  if(mn===mx){mn-=1;mx+=1;}const pad=(mx-mn)*0.1;mn-=pad;mx+=pad;
+  const n=(shown[0]?shown[0].values.length:state.horizon+1);
+  const x=t=>padL+(W-padL-padR)*(t/(n-1));
+  const y=v=>padT+(H-padT-padB)*(1-(v-mn)/(mx-mn));
+  // grid + zero line
+  ctx.strokeStyle='#232c36';ctx.lineWidth=1;ctx.fillStyle='#9aa7b3';ctx.font='11px sans-serif';
+  for(let g=0;g<=4;g++){const vv=mn+(mx-mn)*g/4;const yy=y(vv);ctx.beginPath();ctx.moveTo(padL,yy);ctx.lineTo(W-padR,yy);ctx.stroke();ctx.fillText(vv.toFixed(2),4,yy+3);}
+  ctx.strokeStyle='#46525f';ctx.beginPath();ctx.moveTo(padL,y(0));ctx.lineTo(W-padR,y(0));ctx.stroke();
+  ctx.fillText('quarters',W/2-20,H-6);
+  for(let t=0;t<n;t+=Math.ceil(n/8)){ctx.fillText(t,x(t)-3,H-12);}
+  shown.forEach(s=>{ctx.strokeStyle=SCOLOR[s.sector]||'#888';ctx.lineWidth=2.4;ctx.beginPath();
+    s.values.forEach((v,t)=>{const X=x(t),Yy=y(v);if(t===0)ctx.moveTo(X,Yy);else ctx.lineTo(X,Yy);});ctx.stroke();});
+  const lg=$('#legend');lg.innerHTML='';shown.forEach(s=>{const e=document.createElement('span');
+    e.innerHTML=`<span class="swatch" style="background:${SCOLOR[s.sector]||'#888'}"></span>${s.label}`;lg.appendChild(e);});
+}
+
+/* ============================ WIRE UP ============================ */
+function boot(){
+  const ms=$('#modelSel');Object.entries(MODELS).forEach(([id,m])=>{const o=document.createElement('option');o.value=id;o.textContent=m.name;ms.appendChild(o);});
+  ms.onchange=e=>initModel(e.target.value);
+  const cs=$('#countrySel');COUNTRIES.forEach(([iso,name])=>{const o=document.createElement('option');o.value=iso;o.textContent=name;cs.appendChild(o);});
+  $('#fetchBtn').onclick=doFetch;
+  $('#resetBtn').onclick=()=>{initModel(state.modelId);};
+  $('#horizon').oninput=e=>{state.horizon=parseInt(e.target.value);$('#hVal').textContent=state.horizon;};
+  $('#runBtn').onclick=runForecast;
+  initModel('nk3');runForecast();
+}
+boot();
+</script>
+</body>
+</html>

@@ -66,10 +66,11 @@ void main() {
       // investment is the most volatile, consumption the smoothest
       expect(impact('i'), greaterThan(impact('y')));
       expect(impact('y'), greaterThan(impact('c')));
-      // capital is predetermined: zero on impact, positive next period
+      // end-of-period capital rises on impact (k_t = δ·i_t) and keeps building
+      // as investment stays high — production uses the predetermined k_{t-1}.
       final k = r.series.firstWhere((s) => s.varKey == 'k').values;
-      expect(k[0].abs(), lessThan(1e-6));
-      expect(k[1], greaterThan(0));
+      expect(k[0], greaterThan(0));
+      expect(k[1], greaterThan(k[0]));
     });
   });
 
