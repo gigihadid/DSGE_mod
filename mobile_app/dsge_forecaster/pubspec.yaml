@@ -1,0 +1,27 @@
+name: dsge_forecaster
+description: Forecast, calibrate and explore DSGE models on iOS and Android.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0              # World Bank country-data API
+  fl_chart: ^0.68.0        # forecast / IRF charts
+  provider: ^6.1.2         # app state
+  in_app_purchase: ^3.2.0  # one-time (non-consumable) unlock
+  shared_preferences: ^2.2.3  # remember purchase / last calibration
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/models_catalog.json
