@@ -1,0 +1,2578 @@
+{
+ "generated_by": "economic_monitor",
+ "model_count": 68,
+ "models": [
+  {
+   "name": "Ghironi_Melitz_2005",
+   "path": "Ghironi_Melitz_2005/Ghironi_Melitz_2005.mod",
+   "variables": 35,
+   "equations": 36,
+   "connections": 172,
+   "top": [
+    {
+     "v": "Nd",
+     "label": "Number of home-producing firms - home economy",
+     "sector": "market"
+    },
+    {
+     "v": "Nd_",
+     "label": "Number of home-producing firms - foreign economy",
+     "sector": "market"
+    },
+    {
+     "v": "Nx",
+     "label": "Number of home firms exporting to foreign market",
+     "sector": "unclassified"
+    },
+    {
+     "v": "Nx_",
+     "label": "Number of foreign firms exporting to home market",
+     "sector": "unclassified"
+    },
+    {
+     "v": "Q",
+     "label": "Real exchange rate - welfare based",
+     "sector": "unclassified"
+    },
+    {
+     "v": "C",
+     "label": "Consumption - home economy",
+     "sector": "household"
+    }
+   ]
+  },
+  {
+   "name": "BP2020_CES",
+   "path": "Born_Pfeifer_2020/BP2020_CES.mod",
+   "variables": 45,
+   "equations": 79,
+   "connections": 139,
+   "top": [
+    {
+     "v": "N",
+     "label": "labor",
+     "sector": "household"
+    },
+    {
+     "v": "K",
+     "label": "capital",
+     "sector": "firm"
+    },
+    {
+     "v": "Y",
+     "label": "Output",
+     "sector": "firm"
+    },
+    {
+     "v": "Z",
+     "label": "TFP",
+     "sector": "exogenous"
+    },
+    {
+     "v": "u",
+     "label": "capital utilization",
+     "sector": "firm"
+    },
+    {
+     "v": "Pi",
+     "label": "inflation",
+     "sector": "policy"
+    }
+   ]
+  },
+  {
+   "name": "BP2020_CES",
+   "path": "Born_Pfeifer_2020/BP2020_order_4/BP2020_CES.mod",
+   "variables": 45,
+   "equations": 79,
+   "connections": 139,
+   "top": [
+    {
+     "v": "N",
+     "label": "labor",
+     "sector": "household"
+    },
+    {
+     "v": "K",
+     "label": "capital",
+     "sector": "firm"
+    },
+    {
+     "v": "Y",
+     "label": "Output",
+     "sector": "firm"
+    },
+    {
+     "v": "Z",
+     "label": "TFP",
+     "sector": "exogenous"
+    },
+    {
+     "v": "u",
+     "label": "capital utilization",
+     "sector": "firm"
+    },
+    {
+     "v": "Pi",
+     "label": "inflation",
+     "sector": "policy"
+    }
+   ]
+  },
+  {
+   "name": "Jermann_Quadrini_2012_NK",
+   "path": "Jermann_Quadrini_2012/Jermann_Quadrini_2012_NK/Jermann_Quadrini_2012_NK.mod",
+   "variables": 45,
+   "equations": 67,
+   "connections": 139,
+   "top": [
+    {
+     "v": "P",
+     "label": "Price level",
+     "sector": "policy"
+    },
+    {
+     "v": "r",
+     "label": "Gross Interest Rate",
+     "sector": "policy"
+    },
+    {
+     "v": "b",
+     "label": "Bond",
+     "sector": "household"
+    },
+    {
+     "v": "n",
+     "label": "Labor",
+     "sector": "household"
+    },
+    {
+     "v": "y",
+     "label": "Output",
+     "sector": "firm"
+    },
+    {
+     "v": "k",
+     "label": "Capital",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Born_Pfeifer_2018_welfare",
+   "path": "Born_Pfeifer_2018/Welfare/Born_Pfeifer_2018_welfare.mod",
+   "variables": 44,
+   "equations": 64,
+   "connections": 137,
+   "top": [
+    {
+     "v": "Z",
+     "label": "AR(1) preference shock process",
+     "sector": "household"
+    },
+    {
+     "v": "C",
+     "label": "Consumption",
+     "sector": "household"
+    },
+    {
+     "v": "Pi_w",
+     "label": "wage inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "N_d",
+     "label": "Effective Hours worked",
+     "sector": "household"
+    },
+    {
+     "v": "Pi",
+     "label": "inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "Y",
+     "label": "Output",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Basu_Bundick_2017",
+   "path": "Basu_Bundick_2017/Basu_Bundick_2017.mod",
+   "variables": 47,
+   "equations": 50,
+   "connections": 127,
+   "top": [
+    {
+     "v": "N",
+     "label": "labor",
+     "sector": "household"
+    },
+    {
+     "v": "K",
+     "label": "capital",
+     "sector": "firm"
+    },
+    {
+     "v": "C",
+     "label": "consumption",
+     "sector": "household"
+    },
+    {
+     "v": "u",
+     "label": "capacity utilization",
+     "sector": "firm"
+    },
+    {
+     "v": "a",
+     "label": "preference shock level",
+     "sector": "household"
+    },
+    {
+     "v": "W",
+     "label": "real wage",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Smets_Wouters_2007_45",
+   "path": "Smets_Wouters_2007/Smets_Wouters_2007_45.mod",
+   "variables": 40,
+   "equations": 58,
+   "connections": 126,
+   "top": [
+    {
+     "v": "pinf",
+     "label": "Inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "r",
+     "label": "nominal interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "lab",
+     "label": "hours worked",
+     "sector": "household"
+    },
+    {
+     "v": "b",
+     "label": "Scaled risk premium shock",
+     "sector": "exogenous"
+    },
+    {
+     "v": "c",
+     "label": "Consumption",
+     "sector": "household"
+    },
+    {
+     "v": "a",
+     "label": "productivity process",
+     "sector": "exogenous"
+    }
+   ]
+  },
+  {
+   "name": "Smets_Wouters_2007",
+   "path": "Smets_Wouters_2007/Smets_Wouters_2007.mod",
+   "variables": 40,
+   "equations": 58,
+   "connections": 123,
+   "top": [
+    {
+     "v": "pinf",
+     "label": "pinf",
+     "sector": "unclassified"
+    },
+    {
+     "v": "lab",
+     "label": "lab",
+     "sector": "unclassified"
+    },
+    {
+     "v": "b",
+     "label": "b",
+     "sector": "unclassified"
+    },
+    {
+     "v": "c",
+     "label": "c",
+     "sector": "unclassified"
+    },
+    {
+     "v": "r",
+     "label": "r",
+     "sector": "unclassified"
+    },
+    {
+     "v": "y",
+     "label": "y",
+     "sector": "unclassified"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2010",
+   "path": "Gali_2010/Gali_2010.mod",
+   "variables": 22,
+   "equations": 24,
+   "connections": 70,
+   "top": [
+    {
+     "v": "nhat",
+     "label": "employment",
+     "sector": "unclassified"
+    },
+    {
+     "v": "chat",
+     "label": "consumption",
+     "sector": "household"
+    },
+    {
+     "v": "a",
+     "label": "technology shock process",
+     "sector": "exogenous"
+    },
+    {
+     "v": "lhat",
+     "label": "labor effort",
+     "sector": "household"
+    },
+    {
+     "v": "ghat",
+     "label": "cost of hiring",
+     "sector": "unclassified"
+    },
+    {
+     "v": "mu_hat",
+     "label": "markup",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2010_calib_target",
+   "path": "Gali_2010/Gali_2010_calib_target.mod",
+   "variables": 22,
+   "equations": 24,
+   "connections": 70,
+   "top": [
+    {
+     "v": "nhat",
+     "label": "employment",
+     "sector": "unclassified"
+    },
+    {
+     "v": "chat",
+     "label": "consumption",
+     "sector": "household"
+    },
+    {
+     "v": "a",
+     "label": "technology shock process",
+     "sector": "exogenous"
+    },
+    {
+     "v": "lhat",
+     "label": "labor effort",
+     "sector": "household"
+    },
+    {
+     "v": "ghat",
+     "label": "cost of hiring",
+     "sector": "unclassified"
+    },
+    {
+     "v": "mu_hat",
+     "label": "markup",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2015_chapter_3_nonlinear",
+   "path": "Gali_2015/Gali_2015_chapter_3_nonlinear.mod",
+   "variables": 30,
+   "equations": 31,
+   "connections": 69,
+   "top": [
+    {
+     "v": "Pi",
+     "label": "inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "Y",
+     "label": "Output",
+     "sector": "firm"
+    },
+    {
+     "v": "C",
+     "label": "Consumption",
+     "sector": "household"
+    },
+    {
+     "v": "Z",
+     "label": "AR(1) preference shock process",
+     "sector": "household"
+    },
+    {
+     "v": "N",
+     "label": "Hours worked",
+     "sector": "household"
+    },
+    {
+     "v": "MC",
+     "label": "real marginal costs",
+     "sector": "unclassified"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2015_chapter_8",
+   "path": "Gali_2015/Gali_2015_chapter_8.mod",
+   "variables": 29,
+   "equations": 44,
+   "connections": 69,
+   "top": [
+    {
+     "v": "pi_h",
+     "label": "domestic inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "i",
+     "label": "nominal interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "s",
+     "label": "terms of trade",
+     "sector": "unclassified"
+    },
+    {
+     "v": "z",
+     "label": "AR(1) preference shock process",
+     "sector": "household"
+    },
+    {
+     "v": "y_star",
+     "label": "world output",
+     "sector": "firm"
+    },
+    {
+     "v": "a",
+     "label": "AR(1) technology shock process",
+     "sector": "exogenous"
+    }
+   ]
+  },
+  {
+   "name": "Jermann_Quadrini_2012_RBC",
+   "path": "Jermann_Quadrini_2012/Jermann_Quadrini_2012_RBC/Jermann_Quadrini_2012_RBC.mod",
+   "variables": 23,
+   "equations": 22,
+   "connections": 69,
+   "top": [
+    {
+     "v": "n",
+     "label": "Labor",
+     "sector": "household"
+    },
+    {
+     "v": "d",
+     "label": "Dividend",
+     "sector": "firm"
+    },
+    {
+     "v": "k",
+     "label": "Capital",
+     "sector": "firm"
+    },
+    {
+     "v": "z",
+     "label": "Technology",
+     "sector": "exogenous"
+    },
+    {
+     "v": "R",
+     "label": "Effective Gross Interest Rate",
+     "sector": "policy"
+    },
+    {
+     "v": "b",
+     "label": "Bond",
+     "sector": "household"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2015_chapter_7",
+   "path": "Gali_2015/Gali_2015_chapter_7.mod",
+   "variables": 31,
+   "equations": 37,
+   "connections": 66,
+   "top": [
+    {
+     "v": "pi_p",
+     "label": "price inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "i",
+     "label": "nominal interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "w_gap",
+     "label": "real wage gap",
+     "sector": "firm"
+    },
+    {
+     "v": "y_gap",
+     "label": "output gap",
+     "sector": "firm"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "a",
+     "label": "AR(1) technology shock process",
+     "sector": "exogenous"
+    }
+   ]
+  },
+  {
+   "name": "Born_Pfeifer_2018_MP",
+   "path": "Born_Pfeifer_2018/Monetary_Policy_IRFs/Born_Pfeifer_2018_MP.mod",
+   "variables": 28,
+   "equations": 34,
+   "connections": 57,
+   "top": [
+    {
+     "v": "pi_p",
+     "label": "price inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "i",
+     "label": "nominal interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "w_gap",
+     "label": "real wage gap",
+     "sector": "firm"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "y_gap",
+     "label": "output gap",
+     "sector": "firm"
+    },
+    {
+     "v": "a",
+     "label": "AR(1) technology shock process",
+     "sector": "exogenous"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2015_chapter_6",
+   "path": "Gali_2015/Gali_2015_chapter_6.mod",
+   "variables": 28,
+   "equations": 35,
+   "connections": 57,
+   "top": [
+    {
+     "v": "pi_p",
+     "label": "price inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "i",
+     "label": "nominal interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "w_gap",
+     "label": "real wage gap",
+     "sector": "firm"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "y_gap",
+     "label": "output gap",
+     "sector": "firm"
+    },
+    {
+     "v": "a",
+     "label": "AR(1) technology shock process",
+     "sector": "exogenous"
+    }
+   ]
+  },
+  {
+   "name": "Faia_2008",
+   "path": "Faia_2008/Faia_2008.mod",
+   "variables": 24,
+   "equations": 24,
+   "connections": 55,
+   "top": [
+    {
+     "v": "lambda",
+     "label": "Lagrange multiplier",
+     "sector": "household"
+    },
+    {
+     "v": "pi",
+     "label": "Inflation rate",
+     "sector": "policy"
+    },
+    {
+     "v": "v",
+     "label": "vacancies",
+     "sector": "unclassified"
+    },
+    {
+     "v": "mc",
+     "label": "marginal costs",
+     "sector": "unclassified"
+    },
+    {
+     "v": "u",
+     "label": "Unemployment rate",
+     "sector": "unclassified"
+    },
+    {
+     "v": "y_net",
+     "label": "gross output",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2015_chapter_3",
+   "path": "Gali_2015/Gali_2015_chapter_3.mod",
+   "variables": 27,
+   "equations": 33,
+   "connections": 55,
+   "top": [
+    {
+     "v": "i",
+     "label": "nominal interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "pi",
+     "label": "inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "m_real",
+     "label": "real money stock",
+     "sector": "household"
+    },
+    {
+     "v": "p",
+     "label": "price level",
+     "sector": "policy"
+    },
+    {
+     "v": "a",
+     "label": "AR(1) technology shock process",
+     "sector": "exogenous"
+    }
+   ]
+  },
+  {
+   "name": "McCandless_2008_Chapter_13",
+   "path": "McCandless_2008/McCandless_2008_Chapter_13.mod",
+   "variables": 14,
+   "equations": 14,
+   "connections": 55,
+   "top": [
+    {
+     "v": "p",
+     "label": "price level",
+     "sector": "policy"
+    },
+    {
+     "v": "k",
+     "label": "capital stock",
+     "sector": "firm"
+    },
+    {
+     "v": "rf",
+     "label": "foreign interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "h",
+     "label": "hours worked",
+     "sector": "household"
+    },
+    {
+     "v": "r",
+     "label": "real return on capital",
+     "sector": "firm"
+    },
+    {
+     "v": "b",
+     "label": "foreign bonds",
+     "sector": "unclassified"
+    }
+   ]
+  },
+  {
+   "name": "Aguiar_Gopinath_2007",
+   "path": "Aguiar_Gopinath_2007/Aguiar_Gopinath_2007.mod",
+   "variables": 21,
+   "equations": 21,
+   "connections": 54,
+   "top": [
+    {
+     "v": "y",
+     "label": "y",
+     "sector": "unclassified"
+    },
+    {
+     "v": "g",
+     "label": "g",
+     "sector": "unclassified"
+    },
+    {
+     "v": "k",
+     "label": "k",
+     "sector": "unclassified"
+    },
+    {
+     "v": "c",
+     "label": "c",
+     "sector": "unclassified"
+    },
+    {
+     "v": "q",
+     "label": "q",
+     "sector": "unclassified"
+    },
+    {
+     "v": "l",
+     "label": "l",
+     "sector": "unclassified"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2015_chapter_6_5",
+   "path": "Gali_2015/Gali_2015_chapter_6_5.mod",
+   "variables": 28,
+   "equations": 38,
+   "connections": 53,
+   "top": [
+    {
+     "v": "pi_p",
+     "label": "price inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "i",
+     "label": "nominal interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "w_gap",
+     "label": "real wage gap",
+     "sector": "firm"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "y_gap",
+     "label": "output gap",
+     "sector": "firm"
+    },
+    {
+     "v": "pi_w",
+     "label": "wage inflation",
+     "sector": "policy"
+    }
+   ]
+  },
+  {
+   "name": "GarciaCicco_et_al_2010",
+   "path": "GarciaCicco_et_al_2010/GarciaCicco_et_al_2010.mod",
+   "variables": 41,
+   "equations": 20,
+   "connections": 53,
+   "top": [
+    {
+     "v": "g",
+     "label": "g",
+     "sector": "unclassified"
+    },
+    {
+     "v": "k",
+     "label": "k",
+     "sector": "unclassified"
+    },
+    {
+     "v": "y",
+     "label": "y",
+     "sector": "unclassified"
+    },
+    {
+     "v": "c",
+     "label": "c",
+     "sector": "unclassified"
+    },
+    {
+     "v": "tb",
+     "label": "tb",
+     "sector": "unclassified"
+    },
+    {
+     "v": "invest",
+     "label": "invest",
+     "sector": "unclassified"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2015_chapter_6_4",
+   "path": "Gali_2015/Gali_2015_chapter_6_4.mod",
+   "variables": 28,
+   "equations": 32,
+   "connections": 52,
+   "top": [
+    {
+     "v": "pi_p",
+     "label": "price inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "i",
+     "label": "nominal interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "w_gap",
+     "label": "real wage gap",
+     "sector": "firm"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "y_gap",
+     "label": "output gap",
+     "sector": "firm"
+    },
+    {
+     "v": "a",
+     "label": "AR(1) technology shock process",
+     "sector": "exogenous"
+    }
+   ]
+  },
+  {
+   "name": "NK_linear_forward_guidance",
+   "path": "NK_linear_forward_guidance/NK_linear_forward_guidance.mod",
+   "variables": 25,
+   "equations": 29,
+   "connections": 51,
+   "top": [
+    {
+     "v": "i",
+     "label": "nominal interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "pi",
+     "label": "inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "p",
+     "label": "price level",
+     "sector": "policy"
+    },
+    {
+     "v": "a",
+     "label": "AR(1) technology shock process",
+     "sector": "exogenous"
+    },
+    {
+     "v": "y_gap",
+     "label": "output gap",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Jermann_1998",
+   "path": "Jermann_1998/Jermann_1998.mod",
+   "variables": 27,
+   "equations": 27,
+   "connections": 48,
+   "top": [
+    {
+     "v": "k",
+     "label": "capital stock",
+     "sector": "firm"
+    },
+    {
+     "v": "invest",
+     "label": "investment",
+     "sector": "firm"
+    },
+    {
+     "v": "z",
+     "label": "productivity",
+     "sector": "exogenous"
+    },
+    {
+     "v": "lambda",
+     "label": "marginal utility",
+     "sector": "household"
+    },
+    {
+     "v": "q",
+     "label": "Tobins marginal q",
+     "sector": "unclassified"
+    },
+    {
+     "v": "r_k",
+     "label": "return to capital",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Ascari_Sbordone_2014",
+   "path": "Ascari_Sbordone_2014/Ascari_Sbordone_2014.mod",
+   "variables": 19,
+   "equations": 22,
+   "connections": 47,
+   "top": [
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "pi",
+     "label": "inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "A",
+     "label": "TFP",
+     "sector": "exogenous"
+    },
+    {
+     "v": "N",
+     "label": "hours worked",
+     "sector": "household"
+    },
+    {
+     "v": "w",
+     "label": "real wage",
+     "sector": "firm"
+    },
+    {
+     "v": "zeta",
+     "label": "preference shock",
+     "sector": "household"
+    }
+   ]
+  },
+  {
+   "name": "SGU_2003",
+   "path": "SGU_2003/SGU_2003.mod",
+   "variables": 15,
+   "equations": 14,
+   "connections": 47,
+   "top": [
+    {
+     "v": "y",
+     "label": "y",
+     "sector": "unclassified"
+    },
+    {
+     "v": "c",
+     "label": "c",
+     "sector": "unclassified"
+    },
+    {
+     "v": "k",
+     "label": "k",
+     "sector": "unclassified"
+    },
+    {
+     "v": "h",
+     "label": "h",
+     "sector": "unclassified"
+    },
+    {
+     "v": "lambda",
+     "label": "lambda",
+     "sector": "household"
+    },
+    {
+     "v": "i",
+     "label": "i",
+     "sector": "unclassified"
+    }
+   ]
+  },
+  {
+   "name": "Born_Pfeifer_RM_Comment",
+   "path": "Born_Pfeifer_2014/Born_Pfeifer_RM_Comment.mod",
+   "variables": 19,
+   "equations": 19,
+   "connections": 44,
+   "top": [
+    {
+     "v": "Y",
+     "label": "Y",
+     "sector": "unclassified"
+    },
+    {
+     "v": "I",
+     "label": "I",
+     "sector": "unclassified"
+    },
+    {
+     "v": "lambda",
+     "label": "lambda",
+     "sector": "household"
+    },
+    {
+     "v": "C",
+     "label": "C",
+     "sector": "unclassified"
+    },
+    {
+     "v": "r",
+     "label": "r",
+     "sector": "unclassified"
+    },
+    {
+     "v": "D",
+     "label": "D",
+     "sector": "unclassified"
+    }
+   ]
+  },
+  {
+   "name": "Guerrieri_Iacoviello_2015_nk",
+   "path": "Guerrieri_Iacoviello_2015/Guerrieri_Iacoviello_2015_nk.mod",
+   "variables": 16,
+   "equations": 17,
+   "connections": 43,
+   "top": [
+    {
+     "v": "pie",
+     "label": "inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "c",
+     "label": "consumption",
+     "sector": "household"
+    },
+    {
+     "v": "bet",
+     "label": "time-varying discount factor",
+     "sector": "household"
+    },
+    {
+     "v": "pie_star",
+     "label": "reset price",
+     "sector": "firm"
+    },
+    {
+     "v": "mc",
+     "label": "marginal cost",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2008_chapter_4",
+   "path": "Gali_2008/Gali_2008_chapter_4.mod",
+   "variables": 21,
+   "equations": 27,
+   "connections": 42,
+   "top": [
+    {
+     "v": "i",
+     "label": "nominal interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "pi",
+     "label": "inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "m_real",
+     "label": "real money stock",
+     "sector": "household"
+    },
+    {
+     "v": "r_nat",
+     "label": "natural interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "y_gap",
+     "label": "output gap",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2015_chapter_4",
+   "path": "Gali_2015/Gali_2015_chapter_4.mod",
+   "variables": 22,
+   "equations": 26,
+   "connections": 41,
+   "top": [
+    {
+     "v": "i",
+     "label": "nominal interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "pi",
+     "label": "inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "m_real",
+     "label": "real money stock",
+     "sector": "household"
+    },
+    {
+     "v": "r_nat",
+     "label": "natural interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "y_gap",
+     "label": "output gap",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Gali_Monacelli_2005",
+   "path": "Gali_Monacelli_2005/Gali_Monacelli_2005.mod",
+   "variables": 19,
+   "equations": 30,
+   "connections": 38,
+   "top": [
+    {
+     "v": "pih",
+     "label": "Domestic inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "s",
+     "label": "Terms of trade",
+     "sector": "unclassified"
+    },
+    {
+     "v": "y",
+     "label": "Output",
+     "sector": "firm"
+    },
+    {
+     "v": "a",
+     "label": "Risk aversion",
+     "sector": "unclassified"
+    },
+    {
+     "v": "x",
+     "label": "Output gap",
+     "sector": "firm"
+    },
+    {
+     "v": "ystar",
+     "label": "World output",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2015_chapter_5_commitment",
+   "path": "Gali_2015/Gali_2015_chapter_5_commitment.mod",
+   "variables": 18,
+   "equations": 18,
+   "connections": 36,
+   "top": [
+    {
+     "v": "pi",
+     "label": "inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "i",
+     "label": "nominal interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "x",
+     "label": "welfare-relevant output gap",
+     "sector": "firm"
+    },
+    {
+     "v": "y_e",
+     "label": "efficient output",
+     "sector": "firm"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "y_nat",
+     "label": "natural output",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2015_chapter_5_discretion",
+   "path": "Gali_2015/Gali_2015_chapter_5_discretion.mod",
+   "variables": 18,
+   "equations": 18,
+   "connections": 36,
+   "top": [
+    {
+     "v": "pi",
+     "label": "inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "i",
+     "label": "nominal interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "x",
+     "label": "welfare-relevant output gap",
+     "sector": "firm"
+    },
+    {
+     "v": "y_e",
+     "label": "efficient output",
+     "sector": "firm"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "y_nat",
+     "label": "natural output",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2008_chapter_5_commitment",
+   "path": "Gali_2008/Gali_2008_chapter_5_commitment.mod",
+   "variables": 19,
+   "equations": 24,
+   "connections": 35,
+   "top": [
+    {
+     "v": "pi",
+     "label": "inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "i",
+     "label": "nominal interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "x",
+     "label": "welfare-relevant output gap",
+     "sector": "firm"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "y_nat",
+     "label": "natural output",
+     "sector": "firm"
+    },
+    {
+     "v": "a",
+     "label": "AR(1) technology shock process",
+     "sector": "exogenous"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2008_chapter_5_discretion",
+   "path": "Gali_2008/Gali_2008_chapter_5_discretion.mod",
+   "variables": 19,
+   "equations": 24,
+   "connections": 35,
+   "top": [
+    {
+     "v": "pi",
+     "label": "inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "i",
+     "label": "nominal interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "x",
+     "label": "welfare-relevant output gap",
+     "sector": "firm"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "y_nat",
+     "label": "natural output",
+     "sector": "firm"
+    },
+    {
+     "v": "a",
+     "label": "AR(1) technology shock process",
+     "sector": "exogenous"
+    }
+   ]
+  },
+  {
+   "name": "McCandless_2008_Chapter_9",
+   "path": "McCandless_2008/McCandless_2008_Chapter_9.mod",
+   "variables": 10,
+   "equations": 10,
+   "connections": 35,
+   "top": [
+    {
+     "v": "h",
+     "label": "hours worked",
+     "sector": "household"
+    },
+    {
+     "v": "k",
+     "label": "capital stock",
+     "sector": "firm"
+    },
+    {
+     "v": "c",
+     "label": "real consumption",
+     "sector": "household"
+    },
+    {
+     "v": "r",
+     "label": "real return on capital",
+     "sector": "firm"
+    },
+    {
+     "v": "w",
+     "label": "real wage",
+     "sector": "firm"
+    },
+    {
+     "v": "m",
+     "label": "money stock",
+     "sector": "unclassified"
+    }
+   ]
+  },
+  {
+   "name": "Chari_et_al_2007",
+   "path": "Chari_et_al_2007/Chari_et_al_2007.mod",
+   "variables": 13,
+   "equations": 13,
+   "connections": 33,
+   "top": [
+    {
+     "v": "z",
+     "label": "TFP",
+     "sector": "exogenous"
+    },
+    {
+     "v": "tau_x",
+     "label": "investment wedge",
+     "sector": "firm"
+    },
+    {
+     "v": "tau_l",
+     "label": "labor wedge",
+     "sector": "household"
+    },
+    {
+     "v": "g",
+     "label": "government spending",
+     "sector": "policy"
+    },
+    {
+     "v": "k",
+     "label": "capital",
+     "sector": "firm"
+    },
+    {
+     "v": "l",
+     "label": "labor",
+     "sector": "household"
+    }
+   ]
+  },
+  {
+   "name": "Caldara_et_al_2012",
+   "path": "Caldara_et_al_2012/Caldara_et_al_2012.mod",
+   "variables": 12,
+   "equations": 13,
+   "connections": 31,
+   "top": [
+    {
+     "v": "l",
+     "label": "l",
+     "sector": "unclassified"
+    },
+    {
+     "v": "c",
+     "label": "c",
+     "sector": "unclassified"
+    },
+    {
+     "v": "k",
+     "label": "k",
+     "sector": "unclassified"
+    },
+    {
+     "v": "z",
+     "label": "z",
+     "sector": "unclassified"
+    },
+    {
+     "v": "V",
+     "label": "V",
+     "sector": "unclassified"
+    },
+    {
+     "v": "s",
+     "label": "s",
+     "sector": "unclassified"
+    }
+   ]
+  },
+  {
+   "name": "RBC_baseline_first_diff_bayesian",
+   "path": "RBC_baseline/RBC_baseline_first_diff_bayesian.mod",
+   "variables": 18,
+   "equations": 18,
+   "connections": 30,
+   "top": [
+    {
+     "v": "l",
+     "label": "hours",
+     "sector": "household"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "k",
+     "label": "capital",
+     "sector": "firm"
+    },
+    {
+     "v": "c",
+     "label": "consumption",
+     "sector": "household"
+    },
+    {
+     "v": "z",
+     "label": "TFP",
+     "sector": "exogenous"
+    },
+    {
+     "v": "invest",
+     "label": "investment",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "RBC_IRF_matching",
+   "path": "RBC_IRF_matching/RBC_IRF_matching.mod",
+   "variables": 15,
+   "equations": 17,
+   "connections": 27,
+   "top": [
+    {
+     "v": "l",
+     "label": "hours",
+     "sector": "household"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "k",
+     "label": "capital",
+     "sector": "firm"
+    },
+    {
+     "v": "c",
+     "label": "consumption",
+     "sector": "household"
+    },
+    {
+     "v": "z",
+     "label": "TFP",
+     "sector": "exogenous"
+    },
+    {
+     "v": "invest",
+     "label": "investment",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "RBC_baseline",
+   "path": "RBC_baseline/RBC_baseline.mod",
+   "variables": 15,
+   "equations": 15,
+   "connections": 27,
+   "top": [
+    {
+     "v": "l",
+     "label": "hours",
+     "sector": "household"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "k",
+     "label": "capital",
+     "sector": "firm"
+    },
+    {
+     "v": "c",
+     "label": "consumption",
+     "sector": "household"
+    },
+    {
+     "v": "z",
+     "label": "TFP",
+     "sector": "exogenous"
+    },
+    {
+     "v": "invest",
+     "label": "investment",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "RBC_baseline_welfare",
+   "path": "RBC_baseline_welfare/RBC_baseline_welfare.mod",
+   "variables": 15,
+   "equations": 15,
+   "connections": 26,
+   "top": [
+    {
+     "v": "l",
+     "label": "hours",
+     "sector": "household"
+    },
+    {
+     "v": "c",
+     "label": "consumption",
+     "sector": "household"
+    },
+    {
+     "v": "k",
+     "label": "capital",
+     "sector": "firm"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "z",
+     "label": "TFP",
+     "sector": "exogenous"
+    },
+    {
+     "v": "w",
+     "label": "real wage",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Sims_2012_RBC",
+   "path": "Sims_2012/Sims_2012_RBC.mod",
+   "variables": 13,
+   "equations": 13,
+   "connections": 25,
+   "top": [
+    {
+     "v": "mu_y",
+     "label": "mu_y",
+     "sector": "unclassified"
+    },
+    {
+     "v": "y",
+     "label": "y",
+     "sector": "unclassified"
+    },
+    {
+     "v": "k",
+     "label": "k",
+     "sector": "unclassified"
+    },
+    {
+     "v": "n",
+     "label": "n",
+     "sector": "unclassified"
+    },
+    {
+     "v": "R",
+     "label": "R",
+     "sector": "unclassified"
+    },
+    {
+     "v": "lambda",
+     "label": "lambda",
+     "sector": "household"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2008_chapter_3",
+   "path": "Gali_2008/Gali_2008_chapter_3.mod",
+   "variables": 16,
+   "equations": 22,
+   "connections": 24,
+   "top": [
+    {
+     "v": "pi",
+     "label": "inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "y_gap",
+     "label": "output gap",
+     "sector": "firm"
+    },
+    {
+     "v": "a",
+     "label": "AR(1) technology shock process",
+     "sector": "exogenous"
+    },
+    {
+     "v": "r_nat",
+     "label": "natural interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "m_real",
+     "label": "real money stock",
+     "sector": "household"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2015_chapter_2",
+   "path": "Gali_2015/Gali_2015_chapter_2.mod",
+   "variables": 12,
+   "equations": 12,
+   "connections": 24,
+   "top": [
+    {
+     "v": "Pi",
+     "label": "inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "C",
+     "label": "Consumption",
+     "sector": "household"
+    },
+    {
+     "v": "R",
+     "label": "Nominal Interest Rate",
+     "sector": "policy"
+    },
+    {
+     "v": "N",
+     "label": "Hours worked",
+     "sector": "household"
+    },
+    {
+     "v": "A",
+     "label": "AR(1) technology process",
+     "sector": "exogenous"
+    },
+    {
+     "v": "Q",
+     "label": "Bond price",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Ireland_2004",
+   "path": "Ireland_2004/Ireland_2004.mod",
+   "variables": 13,
+   "equations": 13,
+   "connections": 21,
+   "top": [
+    {
+     "v": "pihat",
+     "label": "inflation deviation from trend",
+     "sector": "policy"
+    },
+    {
+     "v": "x",
+     "label": "output gap",
+     "sector": "firm"
+    },
+    {
+     "v": "rhat",
+     "label": "interest deviations from trend",
+     "sector": "unclassified"
+    },
+    {
+     "v": "ghat",
+     "label": "output growth",
+     "sector": "firm"
+    },
+    {
+     "v": "a",
+     "label": "preference shock",
+     "sector": "household"
+    },
+    {
+     "v": "yhat",
+     "label": "output deviations from trend",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "RBC_state_dependent_GIRF",
+   "path": "RBC_state_dependent_GIRF/RBC_state_dependent_GIRF.mod",
+   "variables": 9,
+   "equations": 9,
+   "connections": 20,
+   "top": [
+    {
+     "v": "k",
+     "label": "k",
+     "sector": "unclassified"
+    },
+    {
+     "v": "y",
+     "label": "y",
+     "sector": "unclassified"
+    },
+    {
+     "v": "c",
+     "label": "c",
+     "sector": "unclassified"
+    },
+    {
+     "v": "l",
+     "label": "l",
+     "sector": "unclassified"
+    },
+    {
+     "v": "z",
+     "label": "z",
+     "sector": "unclassified"
+    },
+    {
+     "v": "ghat",
+     "label": "ghat",
+     "sector": "unclassified"
+    }
+   ]
+  },
+  {
+   "name": "Kiyotaki_Moore_1997",
+   "path": "Kiyotaki_Moore_1997/Kiyotaki_Moore_1997.mod",
+   "variables": 10,
+   "equations": 10,
+   "connections": 18,
+   "top": [
+    {
+     "v": "k",
+     "label": "Land held by farmer",
+     "sector": "unclassified"
+    },
+    {
+     "v": "x",
+     "label": "consumption farmer",
+     "sector": "household"
+    },
+    {
+     "v": "q",
+     "label": "fruit price",
+     "sector": "firm"
+    },
+    {
+     "v": "b",
+     "label": "bonds",
+     "sector": "unclassified"
+    },
+    {
+     "v": "kp",
+     "label": "Land held by gatherer",
+     "sector": "unclassified"
+    },
+    {
+     "v": "xp",
+     "label": "consumption gatherer",
+     "sector": "household"
+    }
+   ]
+  },
+  {
+   "name": "RBC_news_shock_model",
+   "path": "RBC_news_shock_model/RBC_news_shock_model.mod",
+   "variables": 8,
+   "equations": 8,
+   "connections": 18,
+   "top": [
+    {
+     "v": "l",
+     "label": "l",
+     "sector": "unclassified"
+    },
+    {
+     "v": "k",
+     "label": "k",
+     "sector": "unclassified"
+    },
+    {
+     "v": "y",
+     "label": "y",
+     "sector": "unclassified"
+    },
+    {
+     "v": "c",
+     "label": "c",
+     "sector": "unclassified"
+    },
+    {
+     "v": "z",
+     "label": "z",
+     "sector": "unclassified"
+    },
+    {
+     "v": "w",
+     "label": "w",
+     "sector": "unclassified"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2008_chapter_2",
+   "path": "Gali_2008/Gali_2008_chapter_2.mod",
+   "variables": 9,
+   "equations": 9,
+   "connections": 17,
+   "top": [
+    {
+     "v": "Pi",
+     "label": "inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "R",
+     "label": "Nominal Interest Rate",
+     "sector": "policy"
+    },
+    {
+     "v": "C",
+     "label": "Consumption",
+     "sector": "household"
+    },
+    {
+     "v": "N",
+     "label": "Hours worked",
+     "sector": "household"
+    },
+    {
+     "v": "A",
+     "label": "AR(1) technology process",
+     "sector": "exogenous"
+    },
+    {
+     "v": "W_real",
+     "label": "Real Wage",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Hansen_1985",
+   "path": "Hansen_1985/Hansen_1985.mod",
+   "variables": 9,
+   "equations": 10,
+   "connections": 17,
+   "top": [
+    {
+     "v": "y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "h",
+     "label": "hours",
+     "sector": "household"
+    },
+    {
+     "v": "k",
+     "label": "capital stock",
+     "sector": "firm"
+    },
+    {
+     "v": "c",
+     "label": "consumption",
+     "sector": "household"
+    },
+    {
+     "v": "lambda",
+     "label": "TFP",
+     "sector": "household"
+    },
+    {
+     "v": "r",
+     "label": "real interest rate",
+     "sector": "policy"
+    }
+   ]
+  },
+  {
+   "name": "Ramsey_Cass_Koopmans",
+   "path": "Ramsey_Cass_Koopmans/Ramsey_Cass_Koopmans.mod",
+   "variables": 14,
+   "equations": 14,
+   "connections": 16,
+   "top": [
+    {
+     "v": "Y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "K",
+     "label": "capital",
+     "sector": "firm"
+    },
+    {
+     "v": "C",
+     "label": "consumption",
+     "sector": "household"
+    },
+    {
+     "v": "invest",
+     "label": "investment",
+     "sector": "firm"
+    },
+    {
+     "v": "g_K_aggregate",
+     "label": "Growth rate aggregate capital",
+     "sector": "firm"
+    },
+    {
+     "v": "g_K_intensive",
+     "label": "Growth rate capital in intensive form",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Andreasen_2012_rare_disasters",
+   "path": "Andreasen_2012/Andreasen_2012_rare_disasters.mod",
+   "variables": 34,
+   "equations": 61,
+   "connections": 15,
+   "top": [
+    {
+     "v": "j",
+     "label": "j",
+     "sector": "unclassified"
+    },
+    {
+     "v": "ln_p",
+     "label": "ln_p",
+     "sector": "unclassified"
+    },
+    {
+     "v": "ln_q",
+     "label": "ln_q",
+     "sector": "unclassified"
+    },
+    {
+     "v": "R1",
+     "label": "r_t: short-term interest rate: annualized and in pct",
+     "sector": "policy"
+    },
+    {
+     "v": "ln_tp",
+     "label": "ln_tp",
+     "sector": "unclassified"
+    },
+    {
+     "v": "Gr_C",
+     "label": "\u0394c_t: growth rate in consumption: annualized and in pct",
+     "sector": "household"
+    }
+   ]
+  },
+  {
+   "name": "Solow_nonstationary",
+   "path": "Solow_model/Solow_nonstationary.mod",
+   "variables": 14,
+   "equations": 14,
+   "connections": 15,
+   "top": [
+    {
+     "v": "Y",
+     "label": "output",
+     "sector": "firm"
+    },
+    {
+     "v": "K",
+     "label": "capital",
+     "sector": "firm"
+    },
+    {
+     "v": "C",
+     "label": "consumption",
+     "sector": "household"
+    },
+    {
+     "v": "invest",
+     "label": "investment",
+     "sector": "firm"
+    },
+    {
+     "v": "g_K_aggregate",
+     "label": "Growth rate aggregate capital",
+     "sector": "firm"
+    },
+    {
+     "v": "g_K_intensive",
+     "label": "Growth rate capital in intensive form",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Stock_SIR_2020",
+   "path": "Stock_SIR_2020/Stock_SIR_2020.mod",
+   "variables": 9,
+   "equations": 9,
+   "connections": 14,
+   "top": [
+    {
+     "v": "I",
+     "label": "population share of infected",
+     "sector": "unclassified"
+    },
+    {
+     "v": "R",
+     "label": "population share of recovered",
+     "sector": "unclassified"
+    },
+    {
+     "v": "P_symptomatic",
+     "label": "probability of being symptomatic",
+     "sector": "unclassified"
+    },
+    {
+     "v": "S",
+     "label": "population share of susceptible",
+     "sector": "unclassified"
+    },
+    {
+     "v": "P_I_and_Symptoms",
+     "label": "Share of infected and symptomatic",
+     "sector": "unclassified"
+    },
+    {
+     "v": "P_I_given_symptoms",
+     "label": "probability of infection given symptoms",
+     "sector": "unclassified"
+    }
+   ]
+  },
+  {
+   "name": "Collard_2001_example1",
+   "path": "Collard_2001/Collard_2001_example1.mod",
+   "variables": 7,
+   "equations": 6,
+   "connections": 13,
+   "top": [
+    {
+     "v": "y",
+     "label": "y",
+     "sector": "unclassified"
+    },
+    {
+     "v": "k",
+     "label": "k",
+     "sector": "unclassified"
+    },
+    {
+     "v": "b",
+     "label": "b",
+     "sector": "unclassified"
+    },
+    {
+     "v": "c",
+     "label": "c",
+     "sector": "unclassified"
+    },
+    {
+     "v": "a",
+     "label": "a",
+     "sector": "unclassified"
+    },
+    {
+     "v": "h",
+     "label": "h",
+     "sector": "unclassified"
+    }
+   ]
+  },
+  {
+   "name": "RBC_capitalstock_shock",
+   "path": "RBC_capitalstock_shock/RBC_capitalstock_shock.mod",
+   "variables": 6,
+   "equations": 6,
+   "connections": 13,
+   "top": [
+    {
+     "v": "k",
+     "label": "k",
+     "sector": "unclassified"
+    },
+    {
+     "v": "l",
+     "label": "l",
+     "sector": "unclassified"
+    },
+    {
+     "v": "z",
+     "label": "z",
+     "sector": "unclassified"
+    },
+    {
+     "v": "c",
+     "label": "c",
+     "sector": "unclassified"
+    },
+    {
+     "v": "y",
+     "label": "y",
+     "sector": "unclassified"
+    },
+    {
+     "v": "invest",
+     "label": "invest",
+     "sector": "unclassified"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2015_chapter_5_discretion_ZLB",
+   "path": "Gali_2015/Gali_2015_chapter_5_discretion_ZLB.mod",
+   "variables": 9,
+   "equations": 13,
+   "connections": 12,
+   "top": [
+    {
+     "v": "pi",
+     "label": "inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "i_taylor",
+     "label": "nominal interest rate Taylor rule",
+     "sector": "policy"
+    },
+    {
+     "v": "x",
+     "label": "welfare-relevant output gap",
+     "sector": "firm"
+    },
+    {
+     "v": "i",
+     "label": "nominal interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "i_ann",
+     "label": "annualized nominal interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "xi_2",
+     "label": "Langrange multiplier",
+     "sector": "unclassified"
+    }
+   ]
+  },
+  {
+   "name": "Guerrieri_Iacoviello_2015_rbc",
+   "path": "Guerrieri_Iacoviello_2015/Guerrieri_Iacoviello_2015_rbc.mod",
+   "variables": 8,
+   "equations": 9,
+   "connections": 12,
+   "top": [
+    {
+     "v": "k",
+     "label": "capital",
+     "sector": "firm"
+    },
+    {
+     "v": "c",
+     "label": "consumption",
+     "sector": "household"
+    },
+    {
+     "v": "a",
+     "label": "technology",
+     "sector": "exogenous"
+    },
+    {
+     "v": "iv",
+     "label": "investment",
+     "sector": "firm"
+    },
+    {
+     "v": "lam",
+     "label": "Lagrange multiplier on investment constraint",
+     "sector": "firm"
+    },
+    {
+     "v": "chat",
+     "label": "consumption (percent dev from ss)",
+     "sector": "household"
+    }
+   ]
+  },
+  {
+   "name": "Solow_SS_transition",
+   "path": "Solow_model/Solow_SS_transition.mod",
+   "variables": 11,
+   "equations": 11,
+   "connections": 12,
+   "top": [
+    {
+     "v": "y",
+     "label": "output (intensive form)",
+     "sector": "firm"
+    },
+    {
+     "v": "c",
+     "label": "consumption (intensive form)",
+     "sector": "household"
+    },
+    {
+     "v": "invest",
+     "label": "investment (intensive form)",
+     "sector": "firm"
+    },
+    {
+     "v": "k",
+     "label": "capital (intensive form)",
+     "sector": "firm"
+    },
+    {
+     "v": "g_k_intensive",
+     "label": "Growth rate capital in intensive form",
+     "sector": "firm"
+    },
+    {
+     "v": "g_k_aggregate",
+     "label": "Growth rate aggregate capital",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Solow_growth_rate_changes",
+   "path": "Solow_model/Solow_growth_rate_changes.mod",
+   "variables": 11,
+   "equations": 11,
+   "connections": 12,
+   "top": [
+    {
+     "v": "y",
+     "label": "output (intensive form)",
+     "sector": "firm"
+    },
+    {
+     "v": "c",
+     "label": "consumption (intensive form)",
+     "sector": "household"
+    },
+    {
+     "v": "invest",
+     "label": "investment (intensive form)",
+     "sector": "firm"
+    },
+    {
+     "v": "k",
+     "label": "capital (intensive form)",
+     "sector": "firm"
+    },
+    {
+     "v": "g_k_intensive",
+     "label": "Growth rate capital in intensive form",
+     "sector": "firm"
+    },
+    {
+     "v": "g_k_aggregate",
+     "label": "Growth rate aggregate capital",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "Gali_2015_chapter_5_commitment_ZLB",
+   "path": "Gali_2015/Gali_2015_chapter_5_commitment_ZLB.mod",
+   "variables": 9,
+   "equations": 13,
+   "connections": 11,
+   "top": [
+    {
+     "v": "pi",
+     "label": "inflation",
+     "sector": "policy"
+    },
+    {
+     "v": "x",
+     "label": "welfare-relevant output gap",
+     "sector": "firm"
+    },
+    {
+     "v": "xi_1",
+     "label": "Langrange multiplier",
+     "sector": "unclassified"
+    },
+    {
+     "v": "xi_2",
+     "label": "Langrange multiplier",
+     "sector": "unclassified"
+    },
+    {
+     "v": "i",
+     "label": "nominal interest rate",
+     "sector": "policy"
+    },
+    {
+     "v": "i_ann",
+     "label": "annualized nominal interest rate",
+     "sector": "policy"
+    }
+   ]
+  },
+  {
+   "name": "FV_et_al_2007_ABCD",
+   "path": "FV_et_al_2007/FV_et_al_2007_ABCD.mod",
+   "variables": 3,
+   "equations": 3,
+   "connections": 3,
+   "top": [
+    {
+     "v": "c",
+     "label": "c",
+     "sector": "unclassified"
+    },
+    {
+     "v": "y_m_c",
+     "label": "y_m_c",
+     "sector": "unclassified"
+    },
+    {
+     "v": "y",
+     "label": "y",
+     "sector": "unclassified"
+    }
+   ]
+  },
+  {
+   "name": "FV_et_al_2007_ABCD_minreal",
+   "path": "FV_et_al_2007/FV_et_al_2007_ABCD_minreal.mod",
+   "variables": 3,
+   "equations": 3,
+   "connections": 3,
+   "top": [
+    {
+     "v": "c",
+     "label": "c",
+     "sector": "unclassified"
+    },
+    {
+     "v": "s",
+     "label": "s",
+     "sector": "unclassified"
+    },
+    {
+     "v": "y_pt",
+     "label": "y_pt",
+     "sector": "unclassified"
+    }
+   ]
+  },
+  {
+   "name": "SGU_2004",
+   "path": "SGU_2004/SGU_2004.mod",
+   "variables": 3,
+   "equations": 3,
+   "connections": 3,
+   "top": [
+    {
+     "v": "a",
+     "label": "a",
+     "sector": "unclassified"
+    },
+    {
+     "v": "c",
+     "label": "c",
+     "sector": "unclassified"
+    },
+    {
+     "v": "k",
+     "label": "k",
+     "sector": "unclassified"
+    }
+   ]
+  },
+  {
+   "name": "Woodford_2003_Chapter_7",
+   "path": "Woodford_2003/Woodford_2003_Chapter_7.mod",
+   "variables": 3,
+   "equations": 2,
+   "connections": 2,
+   "top": [
+    {
+     "v": "pi",
+     "label": "quarterly net inflation rate",
+     "sector": "policy"
+    },
+    {
+     "v": "pi_annual",
+     "label": "annualized inflation in percent",
+     "sector": "policy"
+    },
+    {
+     "v": "x",
+     "label": "output gap",
+     "sector": "firm"
+    }
+   ]
+  },
+  {
+   "name": "HP_filter_missing_data",
+   "path": "HP_filter_missing_data/HP_filter_missing_data.mod",
+   "variables": 2,
+   "equations": 2,
+   "connections": 1,
+   "top": [
+    {
+     "v": "g",
+     "label": "trend",
+     "sector": "unclassified"
+    },
+    {
+     "v": "y",
+     "label": "observed data",
+     "sector": "unclassified"
+    }
+   ]
+  }
+ ]
+}
